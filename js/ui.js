@@ -104,6 +104,7 @@ const UI={
    this.show("review");Quiz.open(Quiz.fromKey(keys[i]),{header:"錯題複習 "+(i+1)+"/"+keys.length},good=>{Save.event("review");if(good){Save.removeWrong(keys[i]);Save.event("answer")}else Save.addWrong({key:keys[i]});this.review(keys,i+1,ok+(good?1:0))})},
  settings(back){const r=this.show("settings");const p=el("div","panel wide",null,r);el("h2",null,"設定",p);
    const row1=el("div","qrow",null,p);el("div","qt","英文難度：" + (Save.d.diff?DIFFS[Save.d.diff].name:"未選擇"),row1);btn("更改",()=>this.difficulty(false),row1,"tiny");
+   const row2=el("div","qrow",null,p);el("div","qt","音效與音樂："+(Save.d.sound?"開":"關"),row2);btn(Save.d.sound?"關閉":"開啟",()=>{Save.d.sound=!Save.d.sound;Save.persist();if(!Save.d.sound)Audio2.stopBgm();this.settings(back)},row2,"tiny");
    const row3=el("div","qrow",null,p);el("div","qt","清除所有存檔（無法復原）",row3);btn("清除",()=>{if(this._confirmReset){Save.reset();this._confirmReset=false;this.title()}else{this._confirmReset=true;this.toast("再按一次「清除」確認")}},row3,"tiny danger");
    btn("返回",back,p)},
  // ---------- in-game ----------
