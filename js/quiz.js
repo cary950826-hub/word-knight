@@ -26,7 +26,6 @@ const Quiz={
    const box=document.createElement("div");box.className="panel quizbox";el.appendChild(box);
    const h=document.createElement("div");h.className="qtitle";h.textContent=(opts.header||"英文挑戰")+" · "+q.title;box.appendChild(h);
    const p=document.createElement("div");p.className="qprompt"+(q.type==="sent"?" small":"");p.textContent=q.prompt;box.appendChild(p);
-   if(q.speak&&window.speechSynthesis){const sp=document.createElement("button");sp.className="btn tiny";sp.textContent="🔊 發音";sp.onclick=()=>Quiz.say(q.speak);box.appendChild(sp)}
    const s=document.createElement("div");s.className="qsub";s.textContent=q.sub;box.appendChild(s);
    const list=document.createElement("div");list.className="qopts";box.appendChild(list);
    let sel=0,done=false;const btns=q.options.map((o,i)=>{const b=document.createElement("button");b.className="btn opt";b.textContent=(i+1)+". "+o;b.disabled=true;b.onclick=()=>{if(armed)choose(i)};list.appendChild(b);return b});
@@ -49,5 +48,5 @@ const Quiz={
    document.addEventListener("keydown",key,true);
    window.__quiz={q,choose:(i)=>choose(i),finish:()=>finish(result)};
  },
- say(w){try{if(!Save.d.sound)return;const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},
+ say(){}, // 不發音
 };
