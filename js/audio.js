@@ -10,7 +10,7 @@ const Audio2={
   case"slash":this.noise(0.08,0.25);this.tone(900,0.06,"sawtooth",0.1,-500);break;
   case"hit":this.tone(160,0.1,"square",0.3,-80);this.noise(0.05,0.3);break;
   case"hurt":this.tone(220,0.25,"sawtooth",0.3,-150);break;
-  case"coin":this.tone(988,0.06,"square",0.15);this.tone(1319,0.12,"square",0.15,0,0.06);break;
+  case"coin":this.tone(784,0.05,"triangle",0.22);this.tone(1047,0.05,"triangle",0.22,0,0.04);this.tone(1568,0.09,"triangle",0.18,0,0.08);break;
   case"correct":[523,659,784,1047].forEach((f,i)=>this.tone(f,0.12,"square",0.18,0,i*0.08));break;
   case"wrong":this.tone(200,0.3,"square",0.2,-80);this.tone(150,0.35,"square",0.2,-60,0.15);break;
   case"block":this.tone(520,0.05,"square",0.25,-200);this.noise(0.06,0.25);break;
@@ -25,7 +25,7 @@ const Audio2={
  songs:{
   forest:{bpm:132,mel:"E5 G5 A5 . G5 E5 D5 . E5 G5 A5 B5 A5 . G5 . E5 G5 A5 . G5 E5 D5 C5 D5 . E5 . . . . .",bass:"A2 . E3 . A2 . E3 . F2 . C3 . G2 . D3 . A2 . E3 . A2 . E3 . F2 . G2 . A2 . . ."},
   dark:{bpm:110,mel:"A4 . C5 . B4 . E4 . A4 . C5 . D5 . C5 B4 A4 . C5 . E5 . D5 . C5 . B4 . . . G#4 . . .",bass:"A2 . . . A2 . . . F2 . . . F2 . . . D2 . . . D2 . . . E2 . . . E2 . . ."},
-  boss:{bpm:160,mel:"E5 E5 . E5 . C5 E5 . G5 . . . G4 . . . C5 . G4 . E4 . A4 B4 A#4 A4 G4 E5 G5 A5 F5 G5",bass:"E2 E3 E2 E3 E2 E3 E2 E3 C2 C3 C2 C3 C2 C3 C2 C3 A1 A2 A1 A2 A1 A2 A1 A2 B1 B2 B1 B2 B1 B2 B1 B2"},
+  boss:{bpm:156,mel:"A4 . A4 C5 . A4 D5 . C5 . B4 . G#4 . E4 . A4 . A4 C5 . E5 F5 . E5 . D5 . C5 B4 G#4 .",bass:"A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 F2 F3 F2 F3 F2 F3 D2 D3 D2 D3 D2 D3 D2 D3 E2 E3 E2 E3 E2 E3 G#2 B2"}, // original A-minor battle loop
   menu:{bpm:100,mel:"C5 . E5 . G5 . . . F5 . A5 . G5 . . . E5 . G5 . C6 . B5 . A5 . G5 . F5 . E5 .",bass:"C3 . . . G2 . . . F2 . . . C3 . . . A2 . . . E2 . . . F2 . . . G2 . . ."},
  },
  note(n){if(n==="."||!n)return 0;const m=n.match(/^([A-G])(#?)(\d)$/);const idx={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(idx-9)/12+(+m[3]-4))},
